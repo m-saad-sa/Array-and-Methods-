@@ -1,0 +1,63 @@
+import java.util.Scanner;
+import java.util.Arrays;
+        public class ArrayIPO {
+// ---------- INPUT ----------
+        static int[] readArray(Scanner sc, int n) {
+        int[] arr = new int[n];
+            System.out.println("Enter " + n + " integers:");
+for (int i = 0; i < n; i++) {
+arr[i] = sc.nextInt();
+}
+return arr;
+}
+
+// ---------- PROCESSING ----------
+
+    static int sum(int[] arr) {
+int s = 0;
+for (int i = 0; i < arr.length; i++) {
+s = s + arr[i];
+}
+return s;
+}
+
+
+static double average(int[] arr) {
+return (double) sum(arr) / arr.length;
+}
+
+
+static int findMax(int[] arr) {
+int max = arr[0];
+for (int i = 1; i < arr.length; i++) {
+if (arr[i] > max) {
+max = arr[i];
+}
+}
+return max;
+}
+
+
+// ---------- DISPLAY ----------
+
+
+static void printArray(String label, int[] arr) {
+System.out.println(label + ": " + Arrays.toString(arr));
+}
+
+
+// ---------- MAIN ----------
+
+
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int[] data = readArray(sc, 5);
+
+
+printArray("Input", data);
+System.out.println("Sum = " + sum(data));
+System.out.println("Average = " + average(data));
+System.out.println("Max = " + findMax(data));
+sc.close();
+}
+}
